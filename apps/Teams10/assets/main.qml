@@ -59,7 +59,6 @@ NavigationPane {
         otaSheet.open();
     }
     property bool foreground: true
-    Timer { id: backgroundWake;interval: 1200;repeat: false;onTriggered: if(root.authenticated)teamsNet.wakeBackground() }
     onForegroundChanged: { if(!root.foreground){if(root.authenticated){teamsNet.wakeBackground();backgroundWake.restart();}callMedia.stop();if(activeChat){activeChat.flushDraft();activeChat.suspendMedia();}} }
     onAuthenticatedChanged: { if(!root.authenticated)callMedia.stop(); }
     property bool authenticated: false
@@ -404,6 +403,7 @@ NavigationPane {
         }
     }
     attachedObjects: [
+        Timer { id: backgroundWake;interval: 1200;repeat: false;onTriggered: if(root.authenticated)teamsNet.wakeBackground() },
         SceneCover {
             id: activeCover
             content: Container {

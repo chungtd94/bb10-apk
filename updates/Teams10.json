@@ -3,19 +3,19 @@
   "app": "Teams10",
   "appId": "com.bb10toolkit.Teams10",
   "packageId": "testRel_kit_Teams105d440259",
-  "version": "1.1.2.35",
-  "barUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.35-background-retry-unsigned.bar",
-  "sha256": "5e315132e58afaf13a867434f22a1aeab6f97904317d97b3cea5fcccec5a71c2",
-  "bytes": 569461,
+  "version": "1.1.2.36",
+  "barUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.36-qml-load-fix-unsigned.bar",
+  "sha256": "305bb2a8d03fdb29ca35767aba5b08fb28b918b33eeae6f2a14c5998e8b459c7",
+  "bytes": 569456,
   "minimumOs": "10.3.1",
-  "notes": "Show background service status on Profile and retry wake after app backgrounding.\n",
-  "latestVersion": "1.1.2.35",
-  "downloadUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.35-background-retry-unsigned.bar",
+  "notes": "Fix QML root loading by placing the background wake timer in attachedObjects.\n",
+  "latestVersion": "1.1.2.36",
+  "downloadUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.36-qml-load-fix-unsigned.bar",
   "changelog": [
     {
-      "version": "1.1.2.35",
+      "version": "1.1.2.36",
       "items": [
-        "Show background service status on Profile and retry wake after app backgrounding."
+        "Fix QML root loading by placing the background wake timer in attachedObjects."
       ]
     }
   ]
