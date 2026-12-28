@@ -1,14 +1,14 @@
 {
     "html_url":  "https://github.com/chungtd94/bb10-apk/tree/bb10-bar-toolkit/builds/messenger",
-    "body":  "Show safe HTTP and JSON diagnostics for unavailable Stories and Notes. This release does not claim to resolve live Facebook data loading.",
-    "tag_name":  "v0.1.6.520",
-    "name":  "Messenger 0.1.6.520 diagnostics",
+    "body":  "Use the logged-in web session transport and browser document headers for Stories and Notes requests. Retain HTTP diagnostics. Live Facebook loading remains unverified.",
+    "tag_name":  "v0.1.6.521",
+    "name":  "Messenger 0.1.6.521",
     "assets":  [
                    {
-                       "browser_download_url":  "https://raw.githubusercontent.com/chungtd94/bb10-apk/refs/heads/bb10-bar-toolkit/builds/messenger/Messenger-0.1.6.520-unsigned.bar",
-                       "name":  "Messenger-0.1.6.520-unsigned.bar",
-                       "digest":  "sha256:4e40d820738d15c101bf2027262e380342e1dede8d39a185072cb1f1349f69ba",
-                       "size":  26329322
+                       "browser_download_url":  "https://raw.githubusercontent.com/chungtd94/bb10-apk/refs/heads/bb10-bar-toolkit/builds/messenger/Messenger-0.1.6.521-unsigned.bar",
+                       "name":  "Messenger-0.1.6.521-unsigned.bar",
+                       "digest":  "sha256:991433be2df06416c315d0b47d5925d6075854a0a8d9bbfbafd243d433a36931",
+                       "size":  26329428
                    }
                ]
 }
