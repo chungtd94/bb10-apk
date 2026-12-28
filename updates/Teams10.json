@@ -3,19 +3,19 @@
   "app": "Teams10",
   "appId": "com.bb10toolkit.Teams10",
   "packageId": "testRel_kit_Teams105d440259",
-  "version": "1.1.2.32",
-  "barUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.32-hub-fallback-unsigned.bar",
-  "sha256": "a168ca6aad94c098b1f63b82f185254c462e9b5aee4421f63aea41a82237f673",
-  "bytes": 569212,
+  "version": "1.1.2.33",
+  "barUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.33-unsigned.bar",
+  "sha256": "22af18eb78f1d0a1c5613fbd1353d5a77ca2e75c8a84d29357f3a8d094bbce51",
+  "bytes": 569324,
   "minimumOs": "10.3.1",
-  "notes": "Thêm fallback thông báo hệ thống khi UDS update/add lỗi, giữ session và Hub hoạt động khi app đóng.\n",
-  "latestVersion": "1.1.2.32",
-  "downloadUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.32-hub-fallback-unsigned.bar",
+  "notes": "Fix Teams10 session handoff and Hub notifications after app exit.\n",
+  "latestVersion": "1.1.2.33",
+  "downloadUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.33-unsigned.bar",
   "changelog": [
     {
-      "version": "1.1.2.32",
+      "version": "1.1.2.33",
       "items": [
-        "Thêm fallback thông báo hệ thống khi UDS update/add lỗi, giữ session và Hub hoạt động khi app đóng."
+        "Fix Teams10 session handoff and Hub notifications after app exit."
       ]
     }
   ]
