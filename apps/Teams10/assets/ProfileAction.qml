@@ -7,7 +7,9 @@ Container {
     property bool danger: false
     signal chosen()
     horizontalAlignment: HorizontalAlignment.Fill
-    preferredHeight: ui.du(10);minHeight: ui.du(10);maxHeight: ui.du(10)
+    preferredHeight: action.detail.length>0?ui.du(14):ui.du(10)
+    minHeight: action.detail.length>0?ui.du(14):ui.du(10)
+    maxHeight: action.detail.length>0?ui.du(14):ui.du(10)
     topMargin: ui.du(1.2)
     opacity: enabled?1:0.45
     layout: DockLayout {}
@@ -30,7 +32,7 @@ Container {
             verticalAlignment: VerticalAlignment.Center
             layoutProperties: StackLayoutProperties { spaceQuota: 1 }
             Label { text: action.title;horizontalAlignment: HorizontalAlignment.Fill;topMargin: 0;bottomMargin: 0;textStyle { color: action.danger?Color.create("#ffa4b5"):Color.White;fontSize: FontSize.Medium;fontWeight: FontWeight.Bold } }
-            Label { visible: action.detail.length>0;text: action.detail;horizontalAlignment: HorizontalAlignment.Fill;topMargin: 0;bottomMargin: 0;textStyle { color: Color.create("#8eabbc");fontSize: FontSize.XSmall } }
+            Label { visible: action.detail.length>0;text: action.detail;multiline: true;horizontalAlignment: HorizontalAlignment.Fill;topMargin: 0;bottomMargin: 0;textStyle { color: Color.create("#8eabbc");fontSize: FontSize.XSmall } }
         }
         ImageView {
             imageSource: "asset:///images/profile-ui/chevron.png"

@@ -49,6 +49,13 @@ ScrollView {
             topMargin: ui.du(0.7);bottomMargin: 0
             textStyle { color: profile.owner && profile.owner.light?Color.create("#585858"):Color.create("#9fb9ca");fontSize: FontSize.Small;textAlign: TextAlign.Center }
         }
+        Label {
+            text: "Teams10 " + profile.version
+            visible: profile.version.length>0
+            horizontalAlignment: HorizontalAlignment.Center
+            topMargin: ui.du(0.5);bottomMargin: ui.du(1)
+            textStyle { color: profile.owner&&profile.owner.light?Color.create("#585858"):Color.create("#9fb9ca");fontSize: FontSize.XSmall }
+        }
         Label { text: "Giao diện";textStyle.fontWeight: FontWeight.Bold }
         SegmentedControl {
             id: palette
@@ -84,8 +91,9 @@ ScrollView {
             }
         }
         Label {
-            text: "Trạng thái dịch vụ nền"
-            textStyle { fontSize: FontSize.Small;fontWeight: FontWeight.Bold;color: profile.owner&&profile.owner.light?Color.Black:Color.White }
+            text: "ĐỒNG BỘ NỀN"
+            topMargin: ui.du(2);bottomMargin: ui.du(0.5)
+            textStyle { fontSize: FontSize.Medium;fontWeight: FontWeight.Bold;color: profile.owner&&profile.owner.light?Color.Black:Color.White }
         }
         Label {
             id: serviceNote
@@ -94,7 +102,10 @@ ScrollView {
             textFormat: TextFormat.Plain
             textStyle { fontSize: FontSize.Small;color: profile.owner&&profile.owner.light?Color.Black:Color.White }
         }
-        ProfileAction { title: "Đánh thức dịch vụ nền";icon: "refresh";onChosen: teamsNet.wakeBackground() }
+        ProfileAction {
+            title: "Đánh thức dịch vụ nền";detail: serviceNote.text;icon: "refresh"
+            onChosen: { serviceNote.text="Đang gửi yêu cầu đánh thức dịch vụ nền…";teamsNet.wakeBackground() }
+        }
         ProfileAction { title: "Cập nhật phần mềm";icon: "update";onChosen: profile.updateRequested() }
         ProfileAction { title: profile.refreshing?"Đang làm mới…":"Làm mới danh sách";icon: "refresh";enabled: !profile.refreshing;onChosen: profile.refreshRequested() }
         ProfileAction { title: "Giới thiệu";icon: "info";onChosen: profile.aboutRequested() }

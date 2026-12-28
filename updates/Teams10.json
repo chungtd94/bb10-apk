@@ -3,19 +3,19 @@
   "app": "Teams10",
   "appId": "com.bb10toolkit.Teams10",
   "packageId": "testRel_kit_Teams105d440259",
-  "version": "1.1.2.37",
-  "barUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.37-hub-avatars-unsigned.bar",
-  "sha256": "e8751d2ef7d730af657111b330e9284a0448ac90b4d0706b4c3ca9d7792f54e5",
-  "bytes": 569812,
+  "version": "1.1.2.38",
+  "barUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.38-background-status-unsigned.bar",
+  "sha256": "4dca5177631bf26724566bd29591e9aa1d4f6af96cbff18ff73bb0150b54bb55",
+  "bytes": 569913,
   "minimumOs": "10.3.1",
-  "notes": "Register the public Hub client icon so per-chat sender and group icons render.\n",
-  "latestVersion": "1.1.2.37",
-  "downloadUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.37-hub-avatars-unsigned.bar",
+  "notes": "Fix garbled background status text on BB10 and show the installed version and current status beside the wake action.\n",
+  "latestVersion": "1.1.2.38",
+  "downloadUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.38-background-status-unsigned.bar",
   "changelog": [
     {
-      "version": "1.1.2.37",
+      "version": "1.1.2.38",
       "items": [
-        "Register the public Hub client icon so per-chat sender and group icons render."
+        "Fix garbled background status text on BB10 and show the installed version and current status beside the wake action."
       ]
     }
   ]

@@ -441,14 +441,16 @@ QString TeamsNative::backgroundStatus(){
  QDateTime beat=QDateTime::fromString(m_settings.value("serviceHeartbeat").toString(),Qt::ISODate);
  qint64 age=beat.secsTo(QDateTime::currentDateTime());
  QString note;
- if(state.startsWith("start error"))note="BB10 không mở được dịch vụ nền. Kiểm tra quyền chạy nền.";
- else if(!beat.isValid()||age<0||age>75)note="Chưa nhận được tín hiệu mới từ dịch vụ nền.";
- else if(state=="UI owns session")note="Ứng dụng đang giữ phiên. Dịch vụ nền đang chờ.";
- else if(state=="poll OK")note="Dịch vụ nền đã đồng bộ.";
- else if(state=="throttled")note="Microsoft đang giới hạn tần suất đồng bộ.";
- else if(state=="sign in again"||state=="access denied")note="Cần kiểm tra đăng nhập Microsoft.";
- else note="Dịch vụ nền đang chờ thử lại.";
- if(!last.isEmpty())note+="\nĐồng bộ nền gần nhất "+last;
+ // Keep service diagnostics ASCII here. Qt 4's implicit const-char conversion
+ // on BB10 treats UTF-8 source bytes as Latin-1 and displays mojibake in QML.
+ if(state.startsWith("start error"))note="BB10 khong mo duoc dich vu nen. Kiem tra quyen chay nen.";
+ else if(!beat.isValid()||age<0||age>75)note="Chua nhan duoc tin hieu moi tu dich vu nen.";
+ else if(state=="UI owns session")note="Ung dung dang giu phien. Dich vu nen dang cho.";
+ else if(state=="poll OK")note="Dich vu nen da dong bo.";
+ else if(state=="throttled")note="Microsoft dang gioi han tan suat dong bo.";
+ else if(state=="sign in again"||state=="access denied")note="Can kiem tra dang nhap Microsoft.";
+ else note="Dich vu nen dang cho thu lai.";
+ if(!last.isEmpty())note+="\nDong bo nen gan nhat "+last;
  return note;
 }
 void TeamsNative::wakeBackground(){
