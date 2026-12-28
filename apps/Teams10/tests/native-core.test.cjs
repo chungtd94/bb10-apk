@@ -235,7 +235,7 @@ test('invalid/revoked sessions require login; transient network error does not e
  for(const code of [400,0]){
   let clears=0;const session=JSON.stringify({version:1,clientId:'1fec8e78-bce4-4aaf-ab1b-5451cc387264',tenant:'organizations',refresh:'SAVED'});
   const h=harness({loadSession:()=>session,clearSession:()=>{clears++;return true}});h.api.restoreSession();h.reply(h.take('/oauth2/v2.0/token'),code,{error:'invalid_grant'},code?'':'timeout');
-  assert.equal(h.api.state.phase,'signedOut');assert.equal(clears,code===400?1:0);
+  assert.equal(h.api.state.phase,'signedOut');assert.equal(clears,0);
  }
 });
 test('logout deletes persisted session and never reuses late renew responses',()=>{
@@ -682,4 +682,20 @@ test('Graph reactions, aggregate counts and legacy cached labels',()=>{
  assert.equal(c.reactionBadges('like 2  sad 3')[1].icon,'1f622');
  assert.equal(c.reactionSummary({deletedDateTime:'now',reactions:[{reactionType:'like'}]}),'');
  for(const kind of c.reactionKinds)assert(fs.existsSync(path.join(__dirname,'../assets/images/emoji-mini',kind[0]+'.png')));
+});
+
+test('CSA grant rejection tries Spaces once and keeps the saved session on failure',()=>{
+ const saved={version:1,clientId:'1fec8e78-bce4-4aaf-ab1b-5451cc387264',tenant:'organizations',refresh:'SAVED',profile:{id:USER,tenantId:TENANT},region:'apac'};
+ let cleared=0;
+ const h=harness({loadSession:()=>JSON.stringify(saved),clearSession:()=>++cleared});
+ h.api.restoreSession();
+ const first=h.take('/oauth2/v2.0/token');
+ assert.match(first.body,/chatsvcagg/);
+ h.reply(first,400,{error:'invalid_grant'});
+ const fallback=h.take('/oauth2/v2.0/token');
+ assert.match(fallback.body,/api.spaces.skype.com/);
+ h.reply(fallback,400,{error:'invalid_grant'});
+ assert.equal(cleared,0);
+ assert.equal(h.api.state.phase,'signedOut');
+ assert.equal(h.api.state.chats.length,0);
 });

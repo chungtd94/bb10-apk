@@ -75,8 +75,13 @@ void BackgroundService::completed(int id,int status,const QString &body,const QS
  QVariantMap data=decode(body).toMap();
  if(status==429){int seconds=headers.value("retry-after","60").toInt();int delay=qBound(60,seconds,3600)*1000;m_retryAfter=QDateTime::currentMSecsSinceEpoch()+delay;finish("throttled",delay);return;}
  if(m_stage==1){
+  // The UI may have rotated credentials or signed out during the POST.
+  // loadSession holds the lease until fetchChats or finish releases it.
+  QVariantMap latest=decode(m_net.loadSession()).toMap();
+  if(latest.value("busy").toBool()||latest!=m_session){
+   clearAccess();finish("session changed",2500);return;
+  }
   if(status!=200||data.value("access_token").toString().isEmpty()){
-   if(status==400&&data.value("error").toString()=="invalid_grant")m_net.clearSession();
    bool blocked=status==400||status==401||status==403;
    finish(blocked?"sign in again":"network retry",blocked?300000:30000);return;
   }

@@ -646,7 +646,9 @@ function create(io) {
                 profile=who;
                 bootstrap(true);return;
             }
-            if((code===400||code===401)&&reason==="invalid_grant"&&io.clearSession)io.clearSession();
+            if(direct&&(code===400||code===401)&&reason==="invalid_grant"){
+                direct=false;tokenFor("spaces",true,restored);return;
+            }
             failLogin(code,null,error,headers||{});
         }
         tokenFor(direct?"csa":"spaces",true,restored);
@@ -1085,8 +1087,11 @@ function create(io) {
         if(state.phase!=="ready"||!validChatId(item.id))return;
         lastPage="";refreshAfterSend=false;chatEpoch++;hasMessagePage=false;state.chatId=item.id;state.chatTitle=item.title;state.messages=[];state.messagesMore="";state.loadingMessages=false;
         imageQueue=[];imageActive=0;imageResults={};
-        var cached=parse(io.loadCache(account,"preview:"+item.id))||parse(io.loadCache(account,"messages:"+item.id));
-        if(cached instanceof Array)state.messages=cached.slice(-10);
+        // Restore the full bounded history from SQLite immediately. Keep the short
+        // preview as a fallback for older cache entries and before a full sync.
+        var cached=parse(io.loadCache(account,"messages:"+item.id));
+        if(!(cached instanceof Array))cached=parse(io.loadCache(account,"preview:"+item.id));
+        if(cached instanceof Array)state.messages=cached.slice(-500);
         var before=state.messages;
         previewLatest();
         if(before===state.messages)decorateMessages();

@@ -3,19 +3,19 @@
   "app": "Teams10",
   "appId": "com.bb10toolkit.Teams10",
   "packageId": "testRel_kit_Teams105d440259",
-  "version": "1.1.2.33",
-  "barUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.33-unsigned.bar",
-  "sha256": "22af18eb78f1d0a1c5613fbd1353d5a77ca2e75c8a84d29357f3a8d094bbce51",
-  "bytes": 569324,
+  "version": "1.1.2.34",
+  "barUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.34-performance-unsigned.bar",
+  "sha256": "7aea15c407eff952131ee7f8931dbc9a3364b3deddef4066f8efcd2a8a0b518d",
+  "bytes": 569397,
   "minimumOs": "10.3.1",
-  "notes": "Fix Teams10 session handoff and Hub notifications after app exit.\n",
-  "latestVersion": "1.1.2.33",
-  "downloadUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.33-unsigned.bar",
+  "notes": "Load cached chat history immediately at open, then refresh from Teams.\n",
+  "latestVersion": "1.1.2.34",
+  "downloadUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.34-performance-unsigned.bar",
   "changelog": [
     {
-      "version": "1.1.2.33",
+      "version": "1.1.2.34",
       "items": [
-        "Fix Teams10 session handoff and Hub notifications after app exit."
+        "Load cached chat history immediately at open, then refresh from Teams."
       ]
     }
   ]
