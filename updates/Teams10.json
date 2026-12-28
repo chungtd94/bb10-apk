@@ -3,19 +3,20 @@
   "app": "Teams10",
   "appId": "com.bb10toolkit.Teams10",
   "packageId": "testRel_kit_Teams105d440259",
-  "version": "1.1.2.38",
-  "barUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.38-background-status-unsigned.bar",
-  "sha256": "4dca5177631bf26724566bd29591e9aa1d4f6af96cbff18ff73bb0150b54bb55",
-  "bytes": 569913,
+  "version": "1.1.2.39",
+  "barUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.39-background-hub-unsigned.bar",
+  "sha256": "54196569841a2ea9a1877d669ee336cc859e11d9dbb2694dbfb6816992f5b56c",
+  "bytes": 571662,
   "minimumOs": "10.3.1",
-  "notes": "Fix garbled background status text on BB10 and show the installed version and current status beside the wake action.\n",
-  "latestVersion": "1.1.2.38",
-  "downloadUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.38-background-status-unsigned.bar",
+  "notes": "Preserve the Teams session for background message notifications after closing the app.\nUse shared Hub avatars with bundled fallback icons.\n",
+  "latestVersion": "1.1.2.39",
+  "downloadUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.39-background-hub-unsigned.bar",
   "changelog": [
     {
-      "version": "1.1.2.38",
+      "version": "1.1.2.39",
       "items": [
-        "Fix garbled background status text on BB10 and show the installed version and current status beside the wake action."
+        "Preserve the Teams session for background message notifications after closing the app.",
+        "Use shared Hub avatars with bundled fallback icons."
       ]
     }
   ]

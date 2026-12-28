@@ -22,6 +22,18 @@ static QString publicAssets(){
  return QDir::currentPath()+"/app/public/res_hub";
 }
 static QString hubDirectory(){return QDir::currentPath()+"/shared/misc/.Teams10Hub";}
+static QString prepareAssets(){
+ const QString dir=hubDirectory();
+ if(!QDir().mkpath(dir)||QFileInfo(dir).isSymLink())return publicAssets();
+ const QString path=QDir(dir).canonicalPath();
+ if(path.isEmpty())return publicAssets();
+ foreach(const QString &name,QStringList()<<"ic_hub.png"<<"person.png"<<"group.png"){
+  const QString dest=path+"/"+name;
+  if(QFileInfo(dest).isSymLink())return publicAssets();
+  if(!QFile::exists(dest)&&!QFile::copy(publicAssets()+"/"+name,dest))return publicAssets();
+ }
+ return path;
+}
 
 // UDS resolves basenames only. Export small thumbnails, never the original files.
 static QString hubIcon(const QString &dir,const QString &id,const QStringList &urls,bool group){
@@ -81,10 +93,14 @@ static void removeLegacyHubAccount(const QByteArray &assetPath){
 bool TeamsHub::init(){
  if(m_handle)return true;if(m_attempted)return false;m_attempted=true;
  uds_context_t h=0;if(uds_init(&h,false)!=UDS_SUCCESS||!h)return false;
- const QByteArray assetPath=(publicAssets()+"/").toUtf8();
- removeLegacyHubAccount(assetPath);
- if(uds_register_client(h,"com.bb10toolkit.Teams10.hub.v2","",assetPath.constData())!=UDS_SUCCESS){uds_close(&h);return false;}
- m_assets=publicAssets();
+ const QByteArray bundled=(publicAssets()+"/").toUtf8();
+ removeLegacyHubAccount(bundled);
+ m_assets=prepareAssets();
+ const QByteArray assetPath=(m_assets+"/").toUtf8();
+ if(uds_register_client(h,"com.bb10toolkit.Teams10.hub.v2","",assetPath.constData())!=UDS_SUCCESS){
+  m_assets=publicAssets();
+  if(assetPath==bundled||uds_register_client(h,"com.bb10toolkit.Teams10.hub.v2","",bundled.constData())!=UDS_SUCCESS){uds_close(&h);return false;}
+ }
  uds_account_data_t *a=uds_account_data_create();uds_account_data_set_id(a,ACCOUNT);
  uds_account_data_set_name(a,"Teams10");uds_account_data_set_description(a,"Teams10 messages");
  uds_account_data_set_icon(a,"ic_hub.png");uds_account_data_set_target_name(a,TARGET);uds_account_data_set_type(a,UDS_ACCOUNT_TYPE_IM);uds_account_data_set_supports_compose(a,false);
