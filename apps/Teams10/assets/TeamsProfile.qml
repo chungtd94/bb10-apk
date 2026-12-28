@@ -84,7 +84,12 @@ ScrollView {
             }
         }
         Label {
+            text: "Trạng thái dịch vụ nền"
+            textStyle { fontSize: FontSize.Small;fontWeight: FontWeight.Bold;color: profile.owner&&profile.owner.light?Color.Black:Color.White }
+        }
+        Label {
             id: serviceNote
+            text: teamsNet.backgroundStatus()
             multiline: true
             textFormat: TextFormat.Plain
             textStyle { fontSize: FontSize.Small;color: profile.owner&&profile.owner.light?Color.Black:Color.White }

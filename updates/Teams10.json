@@ -3,19 +3,19 @@
   "app": "Teams10",
   "appId": "com.bb10toolkit.Teams10",
   "packageId": "testRel_kit_Teams105d440259",
-  "version": "1.1.2.34",
-  "barUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.34-performance-unsigned.bar",
-  "sha256": "7aea15c407eff952131ee7f8931dbc9a3364b3deddef4066f8efcd2a8a0b518d",
-  "bytes": 569397,
+  "version": "1.1.2.35",
+  "barUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.35-background-retry-unsigned.bar",
+  "sha256": "5e315132e58afaf13a867434f22a1aeab6f97904317d97b3cea5fcccec5a71c2",
+  "bytes": 569461,
   "minimumOs": "10.3.1",
-  "notes": "Load cached chat history immediately at open, then refresh from Teams.\n",
-  "latestVersion": "1.1.2.34",
-  "downloadUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.34-performance-unsigned.bar",
+  "notes": "Show background service status on Profile and retry wake after app backgrounding.\n",
+  "latestVersion": "1.1.2.35",
+  "downloadUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.35-background-retry-unsigned.bar",
   "changelog": [
     {
-      "version": "1.1.2.34",
+      "version": "1.1.2.35",
       "items": [
-        "Load cached chat history immediately at open, then refresh from Teams."
+        "Show background service status on Profile and retry wake after app backgrounding."
       ]
     }
   ]

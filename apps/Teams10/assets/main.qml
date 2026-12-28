@@ -59,7 +59,8 @@ NavigationPane {
         otaSheet.open();
     }
     property bool foreground: true
-    onForegroundChanged: { if(!root.foreground){if(root.authenticated)teamsNet.wakeBackground();callMedia.stop();if(activeChat){activeChat.flushDraft();activeChat.suspendMedia();}} }
+    Timer { id: backgroundWake;interval: 1200;repeat: false;onTriggered: if(root.authenticated)teamsNet.wakeBackground() }
+    onForegroundChanged: { if(!root.foreground){if(root.authenticated){teamsNet.wakeBackground();backgroundWake.restart();}callMedia.stop();if(activeChat){activeChat.flushDraft();activeChat.suspendMedia();}} }
     onAuthenticatedChanged: { if(!root.authenticated)callMedia.stop(); }
     property bool authenticated: false
     property bool waiting: false
