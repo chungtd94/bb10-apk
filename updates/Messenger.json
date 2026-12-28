@@ -1,14 +1,14 @@
 {
     "html_url":  "https://github.com/chungtd94/bb10-apk/tree/bb10-bar-toolkit/builds/messenger",
-    "body":  "Allow safe redirects between web.facebook.com and www.facebook.com for Stories and Notes requests.",
-    "tag_name":  "v0.1.6.522",
-    "name":  "Messenger 0.1.6.522",
+    "body":  "Allow Facebook web redirects for Stories and add automatic BAR installation after a verified OTA download.",
+    "tag_name":  "v0.1.6.523",
+    "name":  "Messenger 0.1.6.523",
     "assets":  [
                    {
-                       "browser_download_url":  "https://raw.githubusercontent.com/chungtd94/bb10-apk/refs/heads/bb10-bar-toolkit/builds/messenger/Messenger-0.1.6.522-unsigned.bar",
-                       "name":  "Messenger-0.1.6.522-unsigned.bar",
-                       "digest":  "sha256:e8f982c6027507869d6d1510123c3119dcdffc735ddd8575fd246e36245d2c73",
-                       "size":  26329426
+                       "browser_download_url":  "https://raw.githubusercontent.com/chungtd94/bb10-apk/refs/heads/bb10-bar-toolkit/builds/messenger/Messenger-0.1.6.523-unsigned.bar",
+                       "name":  "Messenger-0.1.6.523-unsigned.bar",
+                       "digest":  "sha256:8d58fe2ac4e9623dc376120658957dfd7c914e985408021f43e43b0807fbc5f7",
+                       "size":  26330548
                    }
                ]
 }
