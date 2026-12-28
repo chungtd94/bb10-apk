@@ -16,22 +16,16 @@
 #include <QVariant>
 #include <cstdio>
 
-static QString publicAssets(){return QDir::currentPath()+"/app/public/res_hub";}
-static QString hubDirectory(){return QDir::currentPath()+"/shared/misc/.Teams10Hub";}
-static QString prepareAssets(){
- const QString dir=hubDirectory();
- if(!QDir().mkpath(dir)||QFileInfo(dir).isSymLink())return publicAssets();
- const QString fallback=dir+"/ic_hub.png";
- if(!QFile::exists(fallback)&&!QFile::copy(publicAssets()+"/ic_hub.png",fallback))return publicAssets();
- // Hub runs outside the app sandbox. Resolve the shared/ symlink for its process.
- const QString absolute=QDir(dir).canonicalPath();
- return absolute.isEmpty()?publicAssets():absolute;
+static QString publicAssets(){
+ QStringList parts=QDir::homePath().split('/',QString::SkipEmptyParts);
+ if(parts.size()>=2&&parts.last()=="data")return QString("/apps/%1/public/res_hub").arg(parts.at(parts.size()-2));
+ return QDir::currentPath()+"/app/public/res_hub";
 }
+static QString hubDirectory(){return QDir::currentPath()+"/shared/misc/.Teams10Hub";}
 
 // UDS resolves basenames only. Export small thumbnails, never the original files.
 static QString hubIcon(const QString &dir,const QString &id,const QStringList &urls,bool group){
- if(dir==publicAssets())return group?"group.png":"person.png";
- if(dir.isEmpty()||dir!=QDir(hubDirectory()).canonicalPath()||QFileInfo(hubDirectory()).isSymLink())return "ic_hub.png";
+ if(dir.isEmpty())return group?"group.png":"person.png";
  QList<QImage> faces;
  const QString cache=QDir(QDir::homePath()+"/avatars").canonicalPath();
  foreach(const QString &url,urls){
@@ -63,10 +57,10 @@ static QString hubIcon(const QString &dir,const QString &id,const QStringList &u
  QString prefix="t10-"+QString::fromLatin1(digest.toHex())+"-";
  QString name=prefix+QString::fromLatin1(QCryptographicHash::hash(pixels,QCryptographicHash::Sha1).toHex().left(16))+".png";
  QTemporaryFile tmp(dir+"/tmp-XXXXXX");
- if(!tmp.open()||!icon.save(&tmp,"PNG")||!tmp.flush())return "ic_hub.png";
+ if(!tmp.open()||!icon.save(&tmp,"PNG")||!tmp.flush())return group?"group.png":"person.png";
  tmp.setPermissions(QFile::ReadOwner|QFile::WriteOwner|QFile::ReadGroup|QFile::ReadOther);
  tmp.close();
- if(::rename(tmp.fileName().toUtf8().constData(),(dir+"/"+name).toUtf8().constData()))return "ic_hub.png";
+ if(::rename(tmp.fileName().toUtf8().constData(),(dir+"/"+name).toUtf8().constData()))return group?"group.png":"person.png";
  tmp.setAutoRemove(false);
  QDir folder(dir);
  foreach(QString old,folder.entryList(QStringList()<<(prefix+"*.png"),QDir::Files|QDir::NoSymLinks))
@@ -78,14 +72,19 @@ static const char *MIME="application/vnd.teams10.chat";
 static const char *TARGET="com.bb10toolkit.Teams10.open";
 TeamsHub::TeamsHub():m_handle(0),m_attempted(false){}
 TeamsHub::~TeamsHub(){if(m_handle){uds_context_t h=m_handle;uds_close(&h);}}
+static void removeLegacyHubAccount(const QByteArray &assetPath){
+ uds_context_t old=0;if(uds_init(&old,false)!=UDS_SUCCESS||!old)return;
+ if(uds_register_client(old,"com.bb10toolkit.Teams10.hub","",assetPath.constData())==UDS_SUCCESS)
+  uds_account_removed(old,ACCOUNT);
+ uds_close(&old);
+}
 bool TeamsHub::init(){
  if(m_handle)return true;if(m_attempted)return false;m_attempted=true;
  uds_context_t h=0;if(uds_init(&h,false)!=UDS_SUCCESS||!h)return false;
- m_assets=prepareAssets();
- if(uds_register_client(h,"com.bb10toolkit.Teams10.hub",(publicAssets()+"/ic_hub.png").toUtf8().constData(),m_assets.toUtf8().constData())!=UDS_SUCCESS){
-  m_assets=publicAssets();
-  if(uds_register_client(h,"com.bb10toolkit.Teams10.hub",(publicAssets()+"/ic_hub.png").toUtf8().constData(),m_assets.toUtf8().constData())!=UDS_SUCCESS){uds_close(&h);return false;}
- }
+ const QByteArray assetPath=(publicAssets()+"/").toUtf8();
+ removeLegacyHubAccount(assetPath);
+ if(uds_register_client(h,"com.bb10toolkit.Teams10.hub.v2","",assetPath.constData())!=UDS_SUCCESS){uds_close(&h);return false;}
+ m_assets=publicAssets();
  uds_account_data_t *a=uds_account_data_create();uds_account_data_set_id(a,ACCOUNT);
  uds_account_data_set_name(a,"Teams10");uds_account_data_set_description(a,"Teams10 messages");
  uds_account_data_set_icon(a,"ic_hub.png");uds_account_data_set_target_name(a,TARGET);uds_account_data_set_type(a,UDS_ACCOUNT_TYPE_IM);uds_account_data_set_supports_compose(a,false);
