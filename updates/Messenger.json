@@ -1,14 +1,14 @@
 {
     "html_url":  "https://github.com/chungtd94/bb10-apk/tree/bb10-bar-toolkit/builds/messenger",
-    "body":  "Rename app to Messenger. Update story page loading. Add dedicated OTA feed, build version comparison and SHA-256 verification.",
-    "tag_name":  "v0.1.6.519",
-    "name":  "Messenger 0.1.6.519",
+    "body":  "Show safe HTTP and JSON diagnostics for unavailable Stories and Notes. This release does not claim to resolve live Facebook data loading.",
+    "tag_name":  "v0.1.6.520",
+    "name":  "Messenger 0.1.6.520 diagnostics",
     "assets":  [
                    {
-                       "browser_download_url":  "https://raw.githubusercontent.com/chungtd94/bb10-apk/refs/heads/bb10-bar-toolkit/builds/messenger/Messenger-0.1.6.519-unsigned.bar",
-                       "name":  "Messenger-0.1.6.519-unsigned.bar",
-                       "digest":  "sha256:42c8e487353ef2315302b9f3fa721ef9cabf79cb828662bbb9e42f631d9312c4",
-                       "size":  25515238
+                       "browser_download_url":  "https://raw.githubusercontent.com/chungtd94/bb10-apk/refs/heads/bb10-bar-toolkit/builds/messenger/Messenger-0.1.6.520-unsigned.bar",
+                       "name":  "Messenger-0.1.6.520-unsigned.bar",
+                       "digest":  "sha256:4e40d820738d15c101bf2027262e380342e1dede8d39a185072cb1f1349f69ba",
+                       "size":  26329322
                    }
                ]
 }
