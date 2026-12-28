@@ -3,19 +3,19 @@
   "app": "Teams10",
   "appId": "com.bb10toolkit.Teams10",
   "packageId": "testRel_kit_Teams105d440259",
-  "version": "1.1.2.36",
-  "barUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.36-qml-load-fix-unsigned.bar",
-  "sha256": "305bb2a8d03fdb29ca35767aba5b08fb28b918b33eeae6f2a14c5998e8b459c7",
-  "bytes": 569456,
+  "version": "1.1.2.37",
+  "barUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.37-hub-avatars-unsigned.bar",
+  "sha256": "e8751d2ef7d730af657111b330e9284a0448ac90b4d0706b4c3ca9d7792f54e5",
+  "bytes": 569812,
   "minimumOs": "10.3.1",
-  "notes": "Fix QML root loading by placing the background wake timer in attachedObjects.\n",
-  "latestVersion": "1.1.2.36",
-  "downloadUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.36-qml-load-fix-unsigned.bar",
+  "notes": "Register the public Hub client icon so per-chat sender and group icons render.\n",
+  "latestVersion": "1.1.2.37",
+  "downloadUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.37-hub-avatars-unsigned.bar",
   "changelog": [
     {
-      "version": "1.1.2.36",
+      "version": "1.1.2.37",
       "items": [
-        "Fix QML root loading by placing the background wake timer in attachedObjects."
+        "Register the public Hub client icon so per-chat sender and group icons render."
       ]
     }
   ]

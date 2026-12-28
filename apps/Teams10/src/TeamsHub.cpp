@@ -82,9 +82,9 @@ bool TeamsHub::init(){
  if(m_handle)return true;if(m_attempted)return false;m_attempted=true;
  uds_context_t h=0;if(uds_init(&h,false)!=UDS_SUCCESS||!h)return false;
  m_assets=prepareAssets();
- if(uds_register_client(h,"com.bb10toolkit.Teams10.hub","",m_assets.toUtf8().constData())!=UDS_SUCCESS){
+ if(uds_register_client(h,"com.bb10toolkit.Teams10.hub",(publicAssets()+"/ic_hub.png").toUtf8().constData(),m_assets.toUtf8().constData())!=UDS_SUCCESS){
   m_assets=publicAssets();
-  if(uds_register_client(h,"com.bb10toolkit.Teams10.hub","",m_assets.toUtf8().constData())!=UDS_SUCCESS){uds_close(&h);return false;}
+  if(uds_register_client(h,"com.bb10toolkit.Teams10.hub",(publicAssets()+"/ic_hub.png").toUtf8().constData(),m_assets.toUtf8().constData())!=UDS_SUCCESS){uds_close(&h);return false;}
  }
  uds_account_data_t *a=uds_account_data_create();uds_account_data_set_id(a,ACCOUNT);
  uds_account_data_set_name(a,"Teams10");uds_account_data_set_description(a,"Teams10 messages");
