@@ -735,6 +735,7 @@ function create(io) {
         if(retry){
             state.retryMs=Math.max(retryDelay,code===429?cooldown(code,headers)-io.now():0);
             retryDelay=Math.min(60000,retryDelay*2);
+            state.phase="connecting";
             if(io.releaseSession)io.releaseSession();
             if(io.startBackground)io.startBackground();
             reason+=" · Tự kết nối lại sau "+Math.ceil(state.retryMs/1000)+" giây.";

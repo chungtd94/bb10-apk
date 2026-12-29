@@ -3,20 +3,20 @@
   "app": "Teams10",
   "appId": "com.bb10toolkit.Teams10",
   "packageId": "testRel_kit_Teams105d440259",
-  "version": "1.1.2.40",
-  "barUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.40-background-session-unsigned.bar",
-  "sha256": "79b265cc2aefd9d23379c87bd9afa779d3f5340d87389a14c242e5cd225ca1f3",
-  "bytes": 571807,
+  "version": "1.1.2.41",
+  "barUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.41-session-lock-unsigned.bar",
+  "sha256": "580bce07283405ee2d9ca6fdf9c7da6ad3ebb8d188665422ac0fd6a06af3346e",
+  "bytes": 571930,
   "minimumOs": "10.3.1",
-  "notes": "Release the saved-session lock before Microsoft reconnect requests so the background service can rotate credentials and poll messages.\nRefresh the Teams settings layout and background status section.\n",
-  "latestVersion": "1.1.2.40",
-  "downloadUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.40-background-session-unsigned.bar",
+  "notes": "Release the session file lock after saving so the background service can read credentials while Teams10 is open.\nRetry background sync quickly after Wi-Fi returns and keep temporary reconnects visible without showing a signed-out state.\n",
+  "latestVersion": "1.1.2.41",
+  "downloadUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.41-session-lock-unsigned.bar",
   "changelog": [
     {
-      "version": "1.1.2.40",
+      "version": "1.1.2.41",
       "items": [
-        "Release the saved-session lock before Microsoft reconnect requests so the background service can rotate credentials and poll messages.",
-        "Refresh the Teams settings layout and background status section."
+        "Release the session file lock after saving so the background service can read credentials while Teams10 is open.",
+        "Retry background sync quickly after Wi-Fi returns and keep temporary reconnects visible without showing a signed-out state."
       ]
     }
   ]

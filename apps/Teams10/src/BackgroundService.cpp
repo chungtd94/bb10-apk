@@ -83,7 +83,7 @@ void BackgroundService::completed(int id,int status,const QString &body,const QS
   }
   if(status!=200||data.value("access_token").toString().isEmpty()){
    bool blocked=status==400||status==401||status==403;
-   finish(blocked?"sign in again":"network retry",blocked?300000:30000);return;
+   finish(blocked?"sign in again":"network retry",blocked?300000:10000);return;
   }
   m_access=data.value("access_token").toString();
   if(!data.value("refresh_token").toString().isEmpty()){
@@ -101,7 +101,7 @@ void BackgroundService::completed(int id,int status,const QString &body,const QS
   if(!match.exactMatch(location)){finish("unsupported region",300000);return;}
   m_region=match.cap(2);m_stage=3;send("GET","https://teams.microsoft.com/api/csa/"+m_region+"/api/v2/teams/users/me");return;
  }
- if(status!=200||data.value("chats").type()!=QVariant::List){finish(status==401||status==403?"access denied":"network retry",60000);return;}
+ if(status!=200||data.value("chats").type()!=QVariant::List){finish(status==401||status==403?"access denied":"network retry",10000);return;}
  // Never post a late result for a different or signed-out account.
  QVariantMap current=decode(m_net.loadSession()).toMap();
  if(binding(current)!=m_binding){clearAccess();finish("session changed",2500);return;}

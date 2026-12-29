@@ -19,6 +19,11 @@ std::string key(bool create) {
  }
  if(fd<0)return "";char b[65];int n=::read(fd,b,sizeof b);::close(fd);return n==64?std::string(b,64):"";
 }
+struct ReleaseOnExit {
+ SessionStore &store;
+ explicit ReleaseOnExit(SessionStore &value):store(value){}
+ ~ReleaseOnExit(){store.release();}
+};
 }
 SessionStore::SessionStore():m_lease(path("teams10-session.lock").toUtf8().constData()){}
 SessionStore::~SessionStore(){}
@@ -32,7 +37,7 @@ QString SessionStore::load(){
  return plain.empty()?"{\"invalid\":true}":QString::fromUtf8(plain.data(),plain.size());
 }
 bool SessionStore::save(const QString &plain){
- if(!acquire())return false;QByteArray bytes=plain.toUtf8();std::string cipher=SessionCipher::seal(key(true),std::string(bytes.constData(),bytes.size()));if(cipher.empty())return false;
+ if(!acquire())return false;ReleaseOnExit unlock(*this);QByteArray bytes=plain.toUtf8();std::string cipher=SessionCipher::seal(key(true),std::string(bytes.constData(),bytes.size()));if(cipher.empty())return false;
  const QString temporary=path((QString("teams10-session.tmp-")+QUuid::createUuid().toString()).toUtf8().constData());
  int fd=::open(temporary.toUtf8().constData(),O_WRONLY|O_CREAT|O_EXCL,0600);if(fd<0)return false;
  bool ok=::write(fd,cipher.data(),cipher.size())==(ssize_t)cipher.size()&&::fsync(fd)==0;::close(fd);
@@ -40,4 +45,4 @@ bool SessionStore::save(const QString &plain){
  if(::rename(temporary.toUtf8().constData(),path("teams10-session.enc").toUtf8().constData())!=0){::unlink(temporary.toUtf8().constData());return false;}
  return true;
 }
-bool SessionStore::clear(){if(!acquire())return false;QFile f(path("teams10-session.enc"));return !f.exists()||f.remove();}
+bool SessionStore::clear(){if(!acquire())return false;ReleaseOnExit unlock(*this);QFile f(path("teams10-session.enc"));return !f.exists()||f.remove();}

@@ -235,7 +235,7 @@ test('invalid/revoked sessions require login; transient network error does not e
  for(const code of [400,0]){
   let clears=0;const session=JSON.stringify({version:1,clientId:'1fec8e78-bce4-4aaf-ab1b-5451cc387264',tenant:'organizations',refresh:'SAVED'});
   const h=harness({loadSession:()=>session,clearSession:()=>{clears++;return true}});h.api.restoreSession();h.reply(h.take('/oauth2/v2.0/token'),code,{error:'invalid_grant'},code?'':'timeout');
-  assert.equal(h.api.state.phase,'signedOut');assert.equal(clears,0);
+  assert.equal(h.api.state.phase,code?'signedOut':'connecting');assert.equal(clears,0);
  }
 });
 test('logout deletes persisted session and never reuses late renew responses',()=>{
@@ -464,6 +464,7 @@ test('restore hands back session during outages and respects Microsoft retry del
  for(const [code,ms] of [[503,5000],[429,90000]]){
   h.api.restoreSession();h.reply(h.take('/oauth2/v2.0/token'),code,{},'',code===429?{'retry-after':'90'}:{});
   assert.equal(h.api.state.retryMs,ms);
+  assert.equal(h.api.state.phase,'connecting');
  }
  assert.equal(released,4);
  h.api.restoreSession();h.reply(h.take('/oauth2/v2.0/token'),200,{access_token:jwt(),refresh_token:'NEW',expires_in:3600});h.grant('csa');
