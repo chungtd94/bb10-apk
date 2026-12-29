@@ -1,14 +1,14 @@
 {
     "html_url":  "https://github.com/chungtd94/bb10-apk/tree/bb10-bar-toolkit/builds/messenger",
-    "body":  "Preserve original Facebook web cookies after native session exchange and use them for Stories and Notes.",
-    "tag_name":  "v0.1.6.525",
-    "name":  "Messenger 0.1.6.525",
+    "body":  "Reduce FriendUpdates memory use to prevent daemon out-of-memory crashes and Connection refused errors.",
+    "tag_name":  "v0.1.6.526",
+    "name":  "Messenger 0.1.6.526",
     "assets":  [
                    {
-                       "browser_download_url":  "https://raw.githubusercontent.com/chungtd94/bb10-apk/refs/heads/bb10-bar-toolkit/builds/messenger/Messenger-0.1.6.525-unsigned.bar",
-                       "name":  "Messenger-0.1.6.525-unsigned.bar",
-                       "digest":  "sha256:e43d03e54a770dd949633b19cec3ca1ff003c8e4e1e404a3475ff4ccc3262ab5",
-                       "size":  26331589
+                       "browser_download_url":  "https://raw.githubusercontent.com/chungtd94/bb10-apk/refs/heads/bb10-bar-toolkit/builds/messenger/Messenger-0.1.6.526-unsigned.bar",
+                       "name":  "Messenger-0.1.6.526-unsigned.bar",
+                       "digest":  "sha256:90cc891deb2621e92c9508f64c9601c83de9d5e62c74e84868b5a718d6e3571c",
+                       "size":  26332011
                    }
                ]
 }
