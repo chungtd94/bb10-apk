@@ -450,6 +450,7 @@ QString TeamsNative::backgroundStatus(){
  else if(state=="throttled")note="Microsoft dang gioi han tan suat dong bo.";
  else if(state=="sign in again"||state=="access denied")note="Can kiem tra dang nhap Microsoft.";
  else note="Dich vu nen dang cho thu lai.";
+ if(!state.isEmpty())note+="\nMa dich vu: "+state;
  if(!last.isEmpty())note+="\nDong bo nen gan nhat "+last;
  return note;
 }
@@ -470,7 +471,8 @@ void TeamsNative::startBackground(){
  recordEvent("hub-start");m_hub.init();recordEvent("hub-ready");
 }
 void TeamsNative::invokeService(){
- bb::system::InvokeRequest req;req.setTarget("com.bb10toolkit.Teams10.service");req.setAction("com.bb10toolkit.Teams10.RUN");req.setMimeType("application/vnd.teams10.background");req.setUri(QUrl("headless:teams10"));bb::system::InvokeTargetReply *reply=m_invoke->invoke(req);if(reply)connect(reply,SIGNAL(finished()),this,SLOT(backgroundStarted()));
+ bb::system::InvokeRequest req;req.setTarget("com.bb10toolkit.Teams10.service");req.setAction("com.bb10toolkit.Teams10.RUN");bb::system::InvokeTargetReply *reply=m_invoke->invoke(req);if(reply)connect(reply,SIGNAL(finished()),this,SLOT(backgroundStarted()));
+ else {m_settings.setValue("serviceStatus","start error no reply");m_settings.sync();}
 }
 bool TeamsNative::backgroundEnabled() const{return FeaturePolicy::backgroundEnabled();}
 

@@ -3,20 +3,20 @@
   "app": "Teams10",
   "appId": "com.bb10toolkit.Teams10",
   "packageId": "testRel_kit_Teams105d440259",
-  "version": "1.1.2.41",
-  "barUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.41-session-lock-unsigned.bar",
-  "sha256": "580bce07283405ee2d9ca6fdf9c7da6ad3ebb8d188665422ac0fd6a06af3346e",
-  "bytes": 571930,
+  "version": "1.1.2.42",
+  "barUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.42-headless-handoff-unsigned.bar",
+  "sha256": "75721ce70f57c4d0f887494905c76e7d02668f20c8c541e73c96502d42b9feea",
+  "bytes": 572394,
   "minimumOs": "10.3.1",
-  "notes": "Release the session file lock after saving so the background service can read credentials while Teams10 is open.\nRetry background sync quickly after Wi-Fi returns and keep temporary reconnects visible without showing a signed-out state.\n",
-  "latestVersion": "1.1.2.41",
-  "downloadUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.41-session-lock-unsigned.bar",
+  "notes": "Align the headless invocation with the working BB10 service target and wake it before the UI closes.\nShow the service status code and log headless startup stages for troubleshooting background notifications.\n",
+  "latestVersion": "1.1.2.42",
+  "downloadUrl": "https://raw.githubusercontent.com/chungtdnatv/bb10-apk/refs/heads/bb10-bar-toolkit/builds/teams10/Teams10-1.1.2.42-headless-handoff-unsigned.bar",
   "changelog": [
     {
-      "version": "1.1.2.41",
+      "version": "1.1.2.42",
       "items": [
-        "Release the session file lock after saving so the background service can read credentials while Teams10 is open.",
-        "Retry background sync quickly after Wi-Fi returns and keep temporary reconnects visible without showing a signed-out state."
+        "Align the headless invocation with the working BB10 service target and wake it before the UI closes.",
+        "Show the service status code and log headless startup stages for troubleshooting background notifications."
       ]
     }
   ]

@@ -463,7 +463,7 @@ NavigationPane {
         Timer { interval: 350;repeat: true;running: root.waitingSession;onTriggered: Teams.controller().restoreSession() },
         Connections { target: teamsNet;onOpenConversation: pendingTimer.restart() },
         Timer { id: bootstrapTimer; interval: 1; repeat: false; onTriggered: root.initializeService() },
-        Connections { target: Application; onFullscreen: { root.foreground=true;if(root.authenticated&&Teams.controller())Teams.controller().tick(); } onThumbnail: root.foreground=false; onInvisible: root.foreground=false },
+        Connections { target: Application; onFullscreen: { root.foreground=true;if(root.authenticated&&Teams.controller())Teams.controller().tick(); } onThumbnail: {root.foreground=false;if(root.authenticated)teamsNet.wakeBackground();} onInvisible: {root.foreground=false;if(root.authenticated)teamsNet.wakeBackground();} },
         Connections { target: teamsNet; onCompleted: { if(Teams.controller()) Teams.controller().receive(id,status,body,error,headers); } },
         Timer { id: loginTimer; interval: 5000; repeat: false; onTriggered: { if(Teams.controller()) Teams.controller().pollLogin(); } },
         Connections { target: teamsNet;onPollTick: { if(root.authenticated&&Teams.controller()){teamsNet.ensureBackground();if(!root.foreground&&teamsNet.backgroundEnabled())Teams.controller().refreshChats();} } },

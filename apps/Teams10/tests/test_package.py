@@ -16,8 +16,10 @@ class TeamsBar(unittest.TestCase):
         with zipfile.ZipFile(bar) as z:
             for name in (p.relative_to(ROOT/'assets').as_posix() for p in (ROOT/'assets').rglob('*') if p.is_file() and p.name!='.assets.index'):
                 self.assertEqual(z.read('native/assets/'+name),(ROOT/'assets'/name).read_bytes())
-            self.assertIn(b'Package-Version: 1.1.2.41',z.read('META-INF/MANIFEST.MF'))
+            self.assertIn(b'Package-Version: 1.1.2.42',z.read('META-INF/MANIFEST.MF'))
             descriptor=z.read('native/bar-descriptor.xml')
+            self.assertIn(b'<invoke-target-name>Teams10 Service</invoke-target-name>',descriptor)
+            self.assertIn(b'<action>com.bb10toolkit.Teams10.RUN</action><mime-type>*</mime-type>',descriptor)
             for permission in (b'access_internet',b'post_notification',b'run_when_backgrounded',b'_sys_run_headless',b'_sys_headless_nostop',b'_sys_access_pim_unified'):
                 self.assertIn(permission,descriptor)
             self.assertIn('native/Teams10Service',z.namelist())
