@@ -90,6 +90,7 @@ void BackgroundService::completed(int id,int status,const QString &body,const QS
    m_session["refresh"]=data.value("refresh_token");if(!m_net.saveSession(QString::fromUtf8(serialize(m_session)))){clearAccess();finish("session save failed",300000);return;}
   }
   m_binding=binding(m_session);
+  m_net.releaseSession();
   m_expires=QDateTime::currentMSecsSinceEpoch()+1000LL*qBound(0,data.value("expires_in",300).toInt()-90,3600);
   fetchChats();return;
  }

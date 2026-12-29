@@ -630,6 +630,9 @@ function create(io) {
         if(!io.loadSession||restoring||state.phase==="ready")return false;
         var retrying=state.retryMs>0;state.retryMs=0;
         var saved=parse(io.loadSession());
+        // The file lock protects only this read. Holding it through HTTPS
+        // prevents the headless poller from rotating the refresh token.
+        if(io.releaseSession)io.releaseSession();
         if(saved&&saved.busy){state.phase="waitingSession";status("Đang đợi dịch vụ nền bàn giao phiên…");return true;}
         if(!saved){if(retrying||state.phase==="waitingSession"){reset();status("Chưa có phiên đã lưu. Hãy đăng nhập Microsoft.");}return false;}
         if(saved.invalid||saved.version!==1||saved.clientId!==CLIENT_ID||!saved.refresh||!/^[a-z0-9][a-z0-9.-]{0,252}$/i.test(saved.tenant||"")||/^(common|consumers)$/i.test(saved.tenant)){reset();status("Phiên lưu không đọc được. Hãy đăng nhập lại.");return false;}

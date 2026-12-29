@@ -465,9 +465,16 @@ test('restore hands back session during outages and respects Microsoft retry del
   h.api.restoreSession();h.reply(h.take('/oauth2/v2.0/token'),code,{},'',code===429?{'retry-after':'90'}:{});
   assert.equal(h.api.state.retryMs,ms);
  }
- assert.equal(released,2);
+ assert.equal(released,4);
  h.api.restoreSession();h.reply(h.take('/oauth2/v2.0/token'),200,{access_token:jwt(),refresh_token:'NEW',expires_in:3600});h.grant('csa');
  h.reply(h.take('/api/csa/api/'),200,{chats:[chat()]});assert.equal(h.api.state.phase,'ready');assert.equal(h.api.state.retryMs,0);
+});
+test('restore releases session lock before the Microsoft request completes',()=>{
+ let released=0;
+ const h=harness({loadSession:()=>JSON.stringify({version:1,clientId:h.context.CLIENT_ID,tenant:'organizations',refresh:'SAVED'}),releaseSession:()=>released++});
+ h.api.restoreSession();
+ assert.equal(released,1);
+ assert(h.take('/oauth2/v2.0/token'));
 });
 test('poll coalesces requests, skips unchanged history and backs off on throttling',()=>{
  const h=harness();h.auth();h.open([message()]);const rev=h.api.state.messageRevision;

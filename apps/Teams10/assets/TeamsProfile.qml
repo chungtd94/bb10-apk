@@ -26,12 +26,12 @@ ScrollView {
     Container {
         preferredWidth: profile.viewportWidth;minWidth: profile.viewportWidth;maxWidth: profile.viewportWidth
         horizontalAlignment: HorizontalAlignment.Fill
-        leftPadding: ui.du(2);rightPadding: ui.du(2)
-        topPadding: ui.du(4);bottomPadding: ui.du(3)
+        leftPadding: ui.du(2.4);rightPadding: ui.du(2.4)
+        topPadding: ui.du(2);bottomPadding: ui.du(3)
         Container {
             preferredWidth: ui.du(12);minWidth: ui.du(12);maxWidth: ui.du(12)
             preferredHeight: ui.du(12);minHeight: ui.du(12);maxHeight: ui.du(12)
-            horizontalAlignment: HorizontalAlignment.Center
+            horizontalAlignment: HorizontalAlignment.Left
             layout: DockLayout {}
             ImageView { imageSource: profile.avatar||"asset:///images/chat-ui/avatar.png";horizontalAlignment: HorizontalAlignment.Fill;verticalAlignment: VerticalAlignment.Fill;scalingMethod: ScalingMethod.AspectFit }
             Label { text: profile.initial();horizontalAlignment: HorizontalAlignment.Center;verticalAlignment: VerticalAlignment.Center;textStyle { color: Color.White;fontSize: FontSize.XXLarge;fontWeight: FontWeight.Bold } }
@@ -41,22 +41,22 @@ ScrollView {
             textFormat: TextFormat.Plain;multiline: true
             horizontalAlignment: HorizontalAlignment.Fill
             topMargin: ui.du(2);bottomMargin: 0
-            textStyle { color: profile.owner && profile.owner.light?Color.Black:Color.White;fontSize: FontSize.Large;fontWeight: FontWeight.Bold;textAlign: TextAlign.Center }
+            textStyle { color: profile.owner && profile.owner.light?Color.Black:Color.White;fontSize: FontSize.Large;fontWeight: FontWeight.Bold;textAlign: TextAlign.Left }
         }
         Label {
             text: profile.email;textFormat: TextFormat.Plain;multiline: true
             horizontalAlignment: HorizontalAlignment.Fill
             topMargin: ui.du(0.7);bottomMargin: 0
-            textStyle { color: profile.owner && profile.owner.light?Color.create("#585858"):Color.create("#9fb9ca");fontSize: FontSize.Small;textAlign: TextAlign.Center }
+            textStyle { color: profile.owner && profile.owner.light?Color.create("#585858"):Color.create("#9fb9ca");fontSize: FontSize.Small;textAlign: TextAlign.Left }
         }
         Label {
             text: "Teams10 " + profile.version
             visible: profile.version.length>0
-            horizontalAlignment: HorizontalAlignment.Center
+            horizontalAlignment: HorizontalAlignment.Left
             topMargin: ui.du(0.5);bottomMargin: ui.du(1)
             textStyle { color: profile.owner&&profile.owner.light?Color.create("#585858"):Color.create("#9fb9ca");fontSize: FontSize.XSmall }
         }
-        Label { text: "Giao diện";textStyle.fontWeight: FontWeight.Bold }
+        Label { text: "GIAO DIỆN";topMargin: ui.du(2);bottomMargin: ui.du(1);textStyle { color: Color.create("#0084ff");fontWeight: FontWeight.Bold;fontSize: FontSize.Small } }
         SegmentedControl {
             id: palette
             options: [Option { text: "Tối" },Option { text: "Sáng" }]
@@ -91,9 +91,9 @@ ScrollView {
             }
         }
         Label {
-            text: "ĐỒNG BỘ NỀN"
+            text: "THÔNG BÁO VÀ ĐỒNG BỘ"
             topMargin: ui.du(2);bottomMargin: ui.du(0.5)
-            textStyle { fontSize: FontSize.Medium;fontWeight: FontWeight.Bold;color: profile.owner&&profile.owner.light?Color.Black:Color.White }
+            textStyle { fontSize: FontSize.Small;fontWeight: FontWeight.Bold;color: Color.create("#0084ff") }
         }
         Label {
             id: serviceNote
