@@ -1,14 +1,14 @@
 {
     "html_url":  "https://github.com/chungtd94/bb10-apk/tree/bb10-bar-toolkit/builds/messenger",
-    "body":  "Reduce FriendUpdates memory use to prevent daemon out-of-memory crashes and Connection refused errors.",
-    "tag_name":  "v0.1.6.526",
-    "name":  "Messenger 0.1.6.526",
+    "body":  "Fix daemon out-of-memory during concurrent avatar processing by serializing avatar work and limiting avatar downloads to 2 MiB.",
+    "tag_name":  "v0.1.6.527",
+    "name":  "Messenger 0.1.6.527",
     "assets":  [
                    {
-                       "browser_download_url":  "https://raw.githubusercontent.com/chungtd94/bb10-apk/refs/heads/bb10-bar-toolkit/builds/messenger/Messenger-0.1.6.526-unsigned.bar",
-                       "name":  "Messenger-0.1.6.526-unsigned.bar",
-                       "digest":  "sha256:90cc891deb2621e92c9508f64c9601c83de9d5e62c74e84868b5a718d6e3571c",
-                       "size":  26332011
+                       "browser_download_url":  "https://raw.githubusercontent.com/chungtd94/bb10-apk/refs/heads/bb10-bar-toolkit/builds/messenger/Messenger-0.1.6.527-unsigned.bar",
+                       "name":  "Messenger-0.1.6.527-unsigned.bar",
+                       "digest":  "sha256:76fcbdffd8361163d78ffa9653ff63510ba5c350dbb60f9abb49943c7b01170e",
+                       "size":  26332030
                    }
                ]
 }
