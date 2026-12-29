@@ -1,0 +1,2 @@
+Align the headless invocation with the working BB10 service target and wake it before the UI closes.
+Show the service status code and log headless startup stages for troubleshooting background notifications.

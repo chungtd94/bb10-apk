@@ -1,0 +1,2 @@
+Release the saved-session lock before Microsoft reconnect requests so the background service can rotate credentials and poll messages.
+Refresh the Teams settings layout and background status section.

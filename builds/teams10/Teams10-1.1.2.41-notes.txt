@@ -1,0 +1,2 @@
+Release the session file lock after saving so the background service can read credentials while Teams10 is open.
+Retry background sync quickly after Wi-Fi returns and keep temporary reconnects visible without showing a signed-out state.

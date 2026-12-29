@@ -1,0 +1,14 @@
+{
+    "html_url":  "https://github.com/chungtd94/bb10-apk/tree/bb10-bar-toolkit/builds/messenger",
+    "body":  "Reduce idle event polling and retry wakeups, and pause GIF animation while Messenger is in the background or the screen is asleep.",
+    "tag_name":  "v0.1.6.529",
+    "name":  "Messenger 0.1.6.529",
+    "assets":  [
+                   {
+                       "browser_download_url":  "https://raw.githubusercontent.com/chungtd94/bb10-apk/refs/heads/bb10-bar-toolkit/builds/messenger/Messenger-0.1.6.529-unsigned.bar",
+                       "name":  "Messenger-0.1.6.529-unsigned.bar",
+                       "digest":  "sha256:78e0dde265f2a8a91475f4c61836cf124ab7551ff2a5940851725f9b02a2f986",
+                       "size":  26328533
+                   }
+               ]
+}
