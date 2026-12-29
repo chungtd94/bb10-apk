@@ -1,14 +1,14 @@
 {
     "html_url":  "https://github.com/chungtd94/bb10-apk/tree/bb10-bar-toolkit/builds/messenger",
-    "body":  "Fix daemon out-of-memory during concurrent avatar processing by serializing avatar work and limiting avatar downloads to 2 MiB.",
-    "tag_name":  "v0.1.6.527",
-    "name":  "Messenger 0.1.6.527",
+    "body":  "Recognize Stories and Notes markers embedded in Facebook JavaScript scripts instead of requiring pure JSON script blocks.",
+    "tag_name":  "v0.1.6.528",
+    "name":  "Messenger 0.1.6.528",
     "assets":  [
                    {
-                       "browser_download_url":  "https://raw.githubusercontent.com/chungtd94/bb10-apk/refs/heads/bb10-bar-toolkit/builds/messenger/Messenger-0.1.6.527-unsigned.bar",
-                       "name":  "Messenger-0.1.6.527-unsigned.bar",
-                       "digest":  "sha256:76fcbdffd8361163d78ffa9653ff63510ba5c350dbb60f9abb49943c7b01170e",
-                       "size":  26332030
+                       "browser_download_url":  "https://raw.githubusercontent.com/chungtd94/bb10-apk/refs/heads/bb10-bar-toolkit/builds/messenger/Messenger-0.1.6.528-unsigned.bar",
+                       "name":  "Messenger-0.1.6.528-unsigned.bar",
+                       "digest":  "sha256:ae4d1bebc61c042394473fc3e87680ffa26dfb47bba2e937f36249d96dbb3dff",
+                       "size":  26330625
                    }
                ]
 }
